@@ -10,13 +10,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Fix Permissions & Build Bootstrap for AmarApp
+      - name: Fix Output Path & Build Bootstrap
         run: |
           chmod 777 .
+          mkdir -p output
+          chmod 777 output
+          sed -i 's|"$TERMUX_PACKAGES_DIRECTORY/"|"$TERMUX_PACKAGES_DIRECTORY/output/"|g' scripts/build-bootstraps.sh
           ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
+          find . -maxdepth 4 -name "bootstrap-*.zip" -exec cp -n {} output/ \; 2>/dev/null || true
+          ls -lh output/
 
       - name: Upload Bootstrap Zip
         uses: actions/upload-artifact@v4
         with:
           name: amarapp-bootstrap
-          path: bootstrap-aarch64.zip
+          path: "**/bootstrap-*.zip"
+          if-no-files-found: error
