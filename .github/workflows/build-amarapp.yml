@@ -10,8 +10,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build Bootstrap for AmarApp
+      - name: Fix Permissions & Build Bootstrap for AmarApp
         run: |
+          chmod 777 .
           ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
 
       - name: Upload Bootstrap Zip
