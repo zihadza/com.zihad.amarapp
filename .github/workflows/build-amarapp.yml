@@ -1,0 +1,21 @@
+name: Build AmarApp Bootstrap
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build Bootstrap for AmarApp
+        run: |
+          ./scripts/run-docker.sh ./scripts/build-bootstraps.sh --architectures aarch64
+
+      - name: Upload Bootstrap Zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: amarapp-bootstrap
+          path: bootstrap-aarch64.zip
